@@ -1,5 +1,7 @@
 # Once Upon a Non‑AI World
 
+**[🌐 Visit the website](https://www.onceuponnonai.org/)**
+
 **How did the world look the day before each big AI change, and the day after?**
 
 An open-source, illustrated timeline of AI from the launch of ChatGPT (30 Nov 2022) to today. Every milestone shows the same person at the same desk, the day before and the day after, so you can drag a slider and *see* how fast things moved. You can also open any month, for example `/world/2026-01`, and see what existed then, what the numbers looked like, and what hadn't been invented yet.
