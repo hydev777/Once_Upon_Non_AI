@@ -1,0 +1,154 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import { NOW, getMetrics, getMilestones, type Milestone } from '../../../lib/content';
+import { LANG_PARAMS, langOf, ui, url } from '../../../lib/i18n';
+import {
+  comingAfter, dateLabel, daysBetween, existedBy, formatValue, inMonth, lastValue, monthEnd, monthLabel, monthsBetween,
+} from '../../../lib/timeline';
+
+export async function getStaticPaths() {
+  const all = await getMilestones();
+  const months = all.length ? monthsBetween(all[0].data.date, NOW) : [];
+  return LANG_PARAMS.flatMap(({ lang }) =>
+    months.map((month, i) => ({ params: { lang, month }, props: { prev: months[i - 1], next: months[i + 1] } })),
+  );
+}
+
+const { month } = Astro.params as { month: string };
+const { prev, next } = Astro.props as { prev?: string; next?: string };
+const lang = langOf(Astro.params.lang);
+const t = ui[lang];
+const date = (d: Date) => dateLabel(d, t.locale);
+const href = (m: Milestone) => url(lang, `/milestones/${m.id}/`);
+const all = await getMilestones(lang);
+const pick = (list: { date: Date }[]) => all.filter((m) => list.includes(m.data));
+const data = all.map((m) => m.data);
+const existed: Milestone[] = pick(existedBy(data, month));
+const coming: Milestone[] = pick(comingAfter(data, month));
+const thisMonth: Milestone[] = pick(inMonth(data, month));
+const hero = existed.filter((m) => m.data.tier === 1).at(-1);
+const end = monthEnd(month);
+const edge = new Date(Math.min(end.getTime(), NOW.getTime()));
+const numbers = (await getMetrics(lang))
+  .map((s) => ({ s, p: lastValue(s.points, end) }))
+  .filter((x) => x.p !== undefined);
+const categories = Object.keys(t.categories) as Milestone['data']['category'][];
+const age = (d: Date) => {
+  return t.age(Math.round(daysBetween(d, edge) / 30.44));
+};
+const label = monthLabel(month, t.locale);
+---
+
+<Base lang={lang} title={t.worldTitle(label)} description={t.worldDescription(label)}>
+  <p class="eyebrow">{t.worldEyebrow}</p>
+  <h1>{t.worldTitle(label)}</h1>
+  <p class="lead">{t.worldLead(label, existed.length, coming.length)}</p>
+
+  {
+    hero && (
+      <figure class="hero">
+        <Art m={hero} side="after" eager />
+        <figcaption>
+          {t.heroCaption} <a href={href(hero)}>{hero.data.title}</a> ({date(hero.data.date)}).
+        </figcaption>
+      </figure>
+    )
+  }
+
+  {
+    numbers.length > 0 && (
+      <>
+        <h2>{t.monthNumbers}</h2>
+        <ul class="stats">
+          {numbers.map(({ s, p }) => (
+            <li class="stat">
+              <p class="label">{s.label}</p>
+              <p class="value">{formatValue(s.format, p!.value)}</p>
+              <p class="from">{t.asOf(date(p!.date))}{p!.note ? ` · ${p!.note}` : ''}</p>
+              <a href={p!.source} rel="noopener">{t.source}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    thisMonth.length > 0 && (
+      <>
+        <h2>{t.newIn(label)}</h2>
+        <ul>
+          {thisMonth.map((m) => (
+            <li><a href={href(m)}>{m.data.title}</a> <span class="muted small">{date(m.data.date)}</span></li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2>{t.existedTitle}</h2>
+  <div class="cats">
+    {
+      categories.map((c) => {
+        const list = existed.filter((m) => m.data.category === c);
+        const big = list.filter((m) => m.data.tier === 1);
+        const small = list.filter((m) => m.data.tier === 2);
+        return list.length === 0 ? null : (
+          <section>
+            <h3>{t.categories[c]} <span class="muted small">({list.length})</span></h3>
+            <ul>
+              {big.map((m) => (
+                <li>
+                  <a href={href(m)}>{m.data.title}</a>{' '}
+                  <span class="muted small">{age(m.data.date)}</span>
+                </li>
+              ))}
+            </ul>
+            {small.length > 0 && (
+              <details>
+                <summary>{t.smaller(small.length)}</summary>
+                <ul>{small.map((m) => <li><a href={href(m)}>{m.data.title}</a></li>)}</ul>
+              </details>
+            )}
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <h2>{t.notYet}</h2>
+  {
+    coming.length === 0 ? (
+      <p>{t.allHappened}</p>
+    ) : (
+      <>
+        <p>{t.comingIntro(coming.length)}</p>
+        <ul>
+          {coming.slice(0, 3).map((m) => (
+            <li>
+              {t.inDays(daysBetween(end, m.data.date) + 1)} <a href={href(m)}>{m.data.title}</a>{' '}
+              <span class="muted small">({date(m.data.date)})</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <nav class="pager" aria-label={t.pagerMonth}>
+    {prev ? <a href={url(lang, `/world/${prev}/`)}>← {monthLabel(prev, t.locale)}</a> : <span />}
+    {next && <a href={url(lang, `/world/${next}/`)}>{monthLabel(next, t.locale)} →</a>}
+  </nav>
+</Base>
+
+<style>
+  .hero { margin: 1rem 0 0; }
+  .hero :global(img) { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); display: block; }
+  .hero figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 2rem; }
+  .cats h3 { margin-bottom: .3rem; }
+  .cats ul { padding-left: 1.1rem; margin: .3rem 0; }
+  details { margin: .2rem 0 1rem; }
+  summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+</style>

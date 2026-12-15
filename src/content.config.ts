@@ -54,17 +54,37 @@ const milestones = defineCollection({
   },
 });
 
+// Spanish text for a milestone: <id>/index.es.md, the same folder as its index.md. Missing fields fall back to English.
+const milestonesEs = defineCollection({
+  loader: glob({
+    base: './src/content/milestones',
+    pattern: '*/index.es.md',
+    generateId: ({ entry }) => entry.replace(/\/index\.es\.md$/, ''),
+  }),
+  schema: () => {
+    const side = z.strictObject({ text: z.string().min(1), alt: z.string().min(1).optional() });
+    return z.strictObject({
+      title: z.string().min(1),
+      summary: z.string().min(1).max(200),
+      note: z.string().optional(),
+      before: side,
+      after: side,
+    });
+  },
+});
+
 const metrics = defineCollection({
   loader: file('src/data/metrics.json'),
   schema: z.object({
     label: z.string(),
+    label_es: z.string().optional(),
     format: z.enum(['count', 'percent', 'usd', 'minutes', 'tokens']),
     source: url,
     note: z.string().optional(),
     points: z
-      .array(z.object({ date: z.coerce.date(), value: z.number(), source: url, note: z.string().optional() }))
+      .array(z.object({ date: z.coerce.date(), value: z.number(), source: url, note: z.string().optional(), note_es: z.string().optional() }))
       .min(1),
   }),
 });
 
-export const collections = { milestones, metrics };
+export const collections = { milestones, milestonesEs, metrics };

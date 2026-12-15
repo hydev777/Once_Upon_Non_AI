@@ -1,37 +1,50 @@
 ---
 import '../styles/global.css';
 import { CURRENT_MONTH } from '../lib/content';
+import { switchPath, ui, url, type Lang } from '../lib/i18n';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
-  title: string;
+  lang: Lang;
+  /** Omit on the home page: the site name alone. */
+  title?: string;
   description?: string;
 }
-const { title, description = 'How the world looked before and after each big AI change, from ChatGPT in 2022 to today.' } = Astro.props;
-const fullTitle = title === 'Once Upon a Non-AI World' ? title : `${title} · Once Upon a Non-AI World`;
+const { lang, title, description } = Astro.props;
+const t = ui[lang];
+const fullTitle = title ? `${title} · ${t.site}` : t.site;
+const here = Astro.url.pathname;
+const other = t.switchTo;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? t.description} />
+    <link rel="alternate" hreflang="en" href={switchPath(here, 'en')} />
+    <link rel="alternate" hreflang="es" href={switchPath(here, 'es')} />
+    <link rel="alternate" hreflang="x-default" href={switchPath(here, 'en')} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Analytics />
     <SpeedInsights />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site">
       <div class="wrap bar">
-        <a class="brand" href="/">Once Upon a Non‑AI World</a>
-        <nav aria-label="Main">
-          <a href="/">Timeline</a>
-          <a href={`/world/${CURRENT_MONTH}/`}>The world now</a>
-          <a href="/scenes/">Scenes</a>
+        <a class="brand" href={url(lang, '/')}>{t.site}</a>
+        <nav aria-label={t.navLabel}>
+          <a href={url(lang, '/')}>{t.navTimeline}</a>
+          <a href={url(lang, `/world/${CURRENT_MONTH}/`)}>{t.navNow}</a>
+          <a href={url(lang, '/scenes/')}>{t.navScenes}</a>
+          <a class="lang" href={switchPath(here, other.lang)} hreflang={other.lang} lang={other.lang} aria-label={other.label}>
+            <span aria-hidden="true">{other.lang.toUpperCase()}</span>
+            {other.name}
+          </a>
         </nav>
       </div>
     </header>
@@ -39,10 +52,7 @@ const fullTitle = title === 'Once Upon a Non-AI World' ? title : `${title} · On
       <slot />
     </main>
     <footer class="wrap site-foot">
-      <p>
-        An open-source timeline of how fast AI is moving. Every milestone links to its sources; benchmark numbers are as reported by the companies.
-        Spotted a mistake or a missing milestone? Add it with a pull request (see CONTRIBUTING.md in the repository).
-      </p>
+      <p>{t.footer}</p>
     </footer>
   </body>
 </html>
@@ -54,6 +64,10 @@ const fullTitle = title === 'Once Upon a Non-AI World' ? title : `${title} · On
   nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
   nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; }
   nav a:hover { color: var(--accent); }
+  nav { align-items: center; }
+  .lang { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .7rem .2rem .3rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; }
+  .lang span { padding: .05rem .4rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: .7rem; letter-spacing: .04em; }
+  .lang:hover { border-color: var(--accent); }
   @media (max-width: 700px) { .site { position: static; } }
   .site-foot { margin-top: 4rem; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 </style>

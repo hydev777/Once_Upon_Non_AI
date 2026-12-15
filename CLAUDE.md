@@ -14,4 +14,5 @@ The goal of this site is to show how the world changed after AI. When you resear
 - A breaking change that most people or most developers would feel is `tier: 1`, with before and after scenes. Everything else is `tier: 2`. The home page counts tier 1 milestones per year as "breaking changes".
 - Follow the content rules in CONTRIBUTING.md: the official source first, an independent article that confirms the date, no invented numbers, and benchmark numbers marked "reported by <company>".
 - The date is the day the public could first see or use it. Explain any doubt about the date in `note`.
+- Write the Spanish text in `index.es.md` next to `index.md` (see CONTRIBUTING.md), so the Spanish site doesn't fall back to English.
 - Run `npm run build` after adding a milestone. It validates every field.

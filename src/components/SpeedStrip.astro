@@ -1,20 +1,23 @@
 ---
 import type { Milestone } from '../lib/content';
 import { perQuarter } from '../lib/timeline';
+import { ui, type Lang } from '../lib/i18n';
 
 interface Props {
   items: Milestone[];
+  lang: Lang;
 }
+const t = ui[Astro.props.lang];
 const quarters = perQuarter(Astro.props.items.map((m) => m.data));
 const max = Math.max(...quarters.map((q) => q.count), 1);
 const summary = quarters.map((q) => `${q.key}: ${q.count}`).join(', ');
 ---
 
 <figure class="speed">
-  <div class="bars" role="img" aria-label={`Milestones per quarter. ${summary}`}>
+  <div class="bars" role="img" aria-label={t.paceAria(summary)}>
     {
       quarters.map((q, i) => (
-        <div class="q" title={`${q.key}: ${q.count} milestones`}>
+        <div class="q" title={`${q.key}: ${t.milestones(q.count)}`}>
           <span class="n">{q.count || ''}</span>
           <span class="bar" style={`height: ${(q.count / max) * 100}%`} />
           <span class="yr">{i === 0 || q.key.endsWith('Q1') ? q.year : ''}</span>
@@ -23,7 +26,7 @@ const summary = quarters.map((q) => `${q.key}: ${q.count}`).join(', ');
     }
   </div>
   <figcaption>
-    Milestones on this site per quarter. Counts reflect what has been researched and added so far, so recent quarters may grow as people contribute.
+    {t.paceCaption}
   </figcaption>
 </figure>
 

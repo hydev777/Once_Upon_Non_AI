@@ -49,6 +49,27 @@ Optional: one short paragraph of extra detail. Any benchmark number must say "re
 - **Tier 1** is for changes most people or most developers actually felt. Everything else is tier 2. When unsure, choose tier 2.
 - **No invented numbers.** If you can't find a source for a figure, leave it out.
 
+### Add the Spanish text
+
+The site is in English at `/` and in Spanish at `/es/`. Put the Spanish text in `index.es.md`, next to `index.md`, with only the fields that are words:
+
+```yaml
+---
+title: "Lanzamiento de ChatGPT"
+summary: "Una línea, de 200 caracteres como máximo."
+note: "Solo si index.md tiene note."
+before:
+  text: "..."
+  alt: "Solo si index.md tiene alt."
+after:
+  text: "..."
+  alt: "..."
+---
+El párrafo opcional, traducido.
+```
+
+Keep product and company names as they are, and write "según <company>" for "reported by <company>". If a milestone has no `index.es.md`, the Spanish site shows its English text. Interface text (buttons, headings, labels) lives in `src/lib/i18n.ts`.
+
 ## Write a scene recipe
 
 Every picture shows the same person at the same desk. Change what is on it to tell the story. The `/scenes` page shows every option, drawn.
@@ -83,4 +104,4 @@ Put `before.webp` and/or `after.webp` (1600×1000, 16:10) in the milestone folde
 
 ## Fix or extend the numbers
 
-`src/data/metrics.json` holds sourced data series. Every point needs a `date`, a plain-number `value` and its own `source`. When a source gives only a month, use the first day of the month and add a `note` that says so.
+`src/data/metrics.json` holds sourced data series. Every point needs a `date`, a plain-number `value` and its own `source`. When a source gives only a month, use the first day of the month and add a `note` that says so. Add `label_es` and `note_es` for the Spanish site; without them it shows the English.

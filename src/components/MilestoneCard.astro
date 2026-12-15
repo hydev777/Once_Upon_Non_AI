@@ -1,31 +1,34 @@
 ---
 import Art from './Art.astro';
-import { CATEGORY_LABEL, type Milestone } from '../lib/content';
+import type { Milestone } from '../lib/content';
+import { ui, url, type Lang } from '../lib/i18n';
 import { dateLabel } from '../lib/timeline';
 
 interface Props {
   m: Milestone;
+  lang: Lang;
   gap?: number;
 }
-const { m, gap } = Astro.props;
+const { m, lang, gap } = Astro.props;
+const t = ui[lang];
 const d = m.data;
 ---
 
-{gap !== undefined && <p class="gap">{gap === 0 ? 'same day' : `+${gap} ${gap === 1 ? 'day' : 'days'}`}</p>}
+{gap !== undefined && <p class="gap">{t.gap(gap)}</p>}
 {
   d.tier === 1 ? (
-    <a class="card" href={`/milestones/${m.id}/`}>
+    <a class="card" href={url(lang, `/milestones/${m.id}/`)}>
       <Art m={m} side="after" class="card-img" />
       <div class="card-body">
-        <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel(d.date)}</time>
+        <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel(d.date, t.locale)}</time>
         <h3>{d.title}</h3>
-        <p class="meta">{d.company} · {CATEGORY_LABEL[d.category]}</p>
+        <p class="meta">{d.company} · {t.categories[d.category]}</p>
         <p>{d.summary}</p>
       </div>
     </a>
   ) : (
-    <a class="row" href={`/milestones/${m.id}/`}>
-      <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel(d.date)}</time>
+    <a class="row" href={url(lang, `/milestones/${m.id}/`)}>
+      <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel(d.date, t.locale)}</time>
       <span class="row-title">{d.title}</span>
       <span class="meta">{d.company}</span>
     </a>

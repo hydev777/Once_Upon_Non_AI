@@ -2,14 +2,16 @@
 // Drag (or use arrow keys) to wipe between two pictures. Without JS it simply shows half of each.
 import Art from './Art.astro';
 import type { Milestone, Side } from '../lib/content';
+import { ui, type Lang } from '../lib/i18n';
 
 interface Props {
   before: { m: Milestone; side: Side; label: string };
   after: { m: Milestone; side: Side; label: string };
   label: string;
+  lang: Lang;
   eager?: boolean;
 }
-const { before, after, label, eager } = Astro.props;
+const { before, after, label, lang, eager } = Astro.props;
 ---
 
 <figure class="ba" style="--pos: 50%">
@@ -21,7 +23,7 @@ const { before, after, label, eager } = Astro.props;
     <div class="ba-handle" aria-hidden="true"></div>
     <input class="ba-range" type="range" min="0" max="100" value="50" aria-label={label} />
   </div>
-  <figcaption class="ba-hint">Drag the handle, or focus it and use the arrow keys, to compare.</figcaption>
+  <figcaption class="ba-hint">{ui[lang].compareHint}</figcaption>
 </figure>
 
 <script>
