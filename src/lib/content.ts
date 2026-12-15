@@ -1,20 +1,36 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { DAY, monthKey } from './timeline';
+import type { Lang } from './i18n';
 
 export type Milestone = CollectionEntry<'milestones'>;
 export type Side = 'before' | 'after';
 
-export async function getMilestones() {
-  return (await getCollection('milestones')).sort(
+export async function getMilestones(lang: Lang = 'en'): Promise<Milestone[]> {
+  const all = (await getCollection('milestones')).sort(
     (a, b) => a.data.date.getTime() - b.data.date.getTime() || a.id.localeCompare(b.id),
   );
+  if (lang === 'en') return all;
+  const es = new Map((await getCollection('milestonesEs')).map((e) => [e.id, e.data]));
+  return all.map((m) => {
+    const t = es.get(m.id);
+    if (!t) return m; // untranslated: show the English text
+    const d = m.data;
+    return {
+      ...m,
+      data: { ...d, title: t.title, summary: t.summary, note: t.note ?? d.note, before: { ...d.before, ...t.before }, after: { ...d.after, ...t.after } },
+    };
+  });
 }
 
-export async function getMetrics() {
+export async function getMetrics(lang: Lang = 'en') {
+  const es = lang === 'es';
   return (await getCollection('metrics')).map((m) => ({
     id: m.id,
     ...m.data,
-    points: [...m.data.points].sort((a, b) => a.date.getTime() - b.date.getTime()),
+    label: (es && m.data.label_es) || m.data.label,
+    points: m.data.points
+      .map((p) => ({ ...p, note: (es && p.note_es) || p.note }))
+      .sort((a, b) => a.date.getTime() - b.date.getTime()),
   }));
 }
 
@@ -25,13 +41,3 @@ export const sideDay = (m: Milestone, side: Side) => (side === 'before' ? new Da
 export const NOW = new Date();
 export const CURRENT_MONTH = monthKey(NOW);
 
-export const CATEGORY_LABEL: Record<Milestone['data']['category'], string> = {
-  assistant: 'Assistants',
-  model: 'Models',
-  coding: 'Coding',
-  agent: 'Agents',
-  media: 'Images, video & voice',
-  'open-weights': 'Open weights',
-  research: 'Research & science',
-  industry: 'Industry & world',
-};

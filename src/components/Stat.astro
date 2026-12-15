@@ -1,6 +1,7 @@
 ---
 // "then → now" tile for one metric series.
 import { dateLabel, formatValue, type MetricFormat } from '../lib/timeline';
+import { ui, type Lang } from '../lib/i18n';
 
 interface Point { date: Date; value: number; source: string; note?: string }
 interface Props {
@@ -8,15 +9,17 @@ interface Props {
   format: MetricFormat;
   first: Point;
   last: Point;
+  lang: Lang;
 }
-const { label, format, first, last } = Astro.props;
+const { label, format, first, last, lang } = Astro.props;
+const t = ui[lang];
 ---
 
 <li class="stat">
   <p class="label">{label}</p>
   <p class="value">{formatValue(format, last.value)}</p>
   <p class="from">
-    {dateLabel(last.date)} · was {formatValue(format, first.value)} on {dateLabel(first.date)}{first.note && ` (${first.note.replace(/\.$/, '')})`}
+    {dateLabel(last.date, t.locale)} · {t.statWas(formatValue(format, first.value), dateLabel(first.date, t.locale))}{first.note && ` (${first.note.replace(/\.$/, '')})`}
   </p>
-  <a href={last.source} rel="noopener">source</a>
+  <a href={last.source} rel="noopener">{t.source}</a>
 </li>

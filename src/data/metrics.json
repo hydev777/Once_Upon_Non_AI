@@ -2,25 +2,27 @@
   {
     "id": "chatgpt-weekly-users",
     "label": "ChatGPT weekly users",
+    "label_es": "Usuarios semanales de ChatGPT",
     "format": "count",
     "source": "https://en.wikipedia.org/wiki/ChatGPT",
     "note": "OpenAI-reported weekly active users (self-reported), except the first two points.",
     "points": [
-      { "date": "2022-12-05", "value": 1000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "Sign-ups in the first five days after launch, not weekly users." },
-      { "date": "2023-01-01", "value": 100000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "Monthly users, analyst estimate (UBS/Similarweb), not weekly users. Month only." },
-      { "date": "2023-11-06", "value": 100000000, "source": "https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/", "note": "Sam Altman at OpenAI's first DevDay." },
-      { "date": "2024-12-01", "value": 300000000, "source": "https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html", "note": "Given as the December 2024 figure. Month only." },
-      { "date": "2025-02-20", "value": 400000000, "source": "https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html", "note": "COO Brad Lightcap to CNBC." },
-      { "date": "2025-09-15", "value": 700000000, "source": "https://openai.com/index/how-people-are-using-chatgpt/", "note": "Figure current at publication." },
-      { "date": "2025-10-06", "value": 800000000, "source": "https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/", "note": "More than 800 million; Sam Altman at DevDay 2025." },
-      { "date": "2025-11-05", "value": 800000000, "source": "https://openai.com/index/1-million-businesses-putting-ai-to-work/", "note": "More than 800 million." },
-      { "date": "2026-02-28", "value": 900000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "About 900 million; Newsweek report cited by Wikipedia." },
-      { "date": "2026-09-29", "value": 1200000000, "source": "https://www.engadget.com/2271985/openai-dev-day-live-blog-chatgpt-news/", "note": "Shown and repeated by Sam Altman at DevDay 2026." }
+      { "date": "2022-12-05", "value": 1000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "Sign-ups in the first five days after launch, not weekly users.", "note_es": "Registros en los primeros cinco días tras el lanzamiento, no usuarios semanales." },
+      { "date": "2023-01-01", "value": 100000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "Monthly users, analyst estimate (UBS/Similarweb), not weekly users. Month only.", "note_es": "Usuarios mensuales, estimación de analistas (UBS/Similarweb), no usuarios semanales. Solo el mes." },
+      { "date": "2023-11-06", "value": 100000000, "source": "https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/", "note": "Sam Altman at OpenAI's first DevDay.", "note_es": "Sam Altman en el primer DevDay de OpenAI." },
+      { "date": "2024-12-01", "value": 300000000, "source": "https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html", "note": "Given as the December 2024 figure. Month only.", "note_es": "Dada como la cifra de diciembre de 2024. Solo el mes." },
+      { "date": "2025-02-20", "value": 400000000, "source": "https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html", "note": "COO Brad Lightcap to CNBC.", "note_es": "El COO Brad Lightcap a CNBC." },
+      { "date": "2025-09-15", "value": 700000000, "source": "https://openai.com/index/how-people-are-using-chatgpt/", "note": "Figure current at publication.", "note_es": "Cifra vigente al momento de la publicación." },
+      { "date": "2025-10-06", "value": 800000000, "source": "https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/", "note": "More than 800 million; Sam Altman at DevDay 2025.", "note_es": "Más de 800 millones; Sam Altman en el DevDay 2025." },
+      { "date": "2025-11-05", "value": 800000000, "source": "https://openai.com/index/1-million-businesses-putting-ai-to-work/", "note": "More than 800 million.", "note_es": "Más de 800 millones." },
+      { "date": "2026-02-28", "value": 900000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "About 900 million; Newsweek report cited by Wikipedia.", "note_es": "Unos 900 millones; informe de Newsweek citado por Wikipedia." },
+      { "date": "2026-09-29", "value": 1200000000, "source": "https://www.engadget.com/2271985/openai-dev-day-live-blog-chatgpt-news/", "note": "Shown and repeated by Sam Altman at DevDay 2026.", "note_es": "Mostrada y repetida por Sam Altman en el DevDay 2026." }
     ]
   },
   {
     "id": "metr-time-horizon",
     "label": "Length of task AI can do alone (METR)",
+    "label_es": "Duración de las tareas que la IA hace sola (METR)",
     "format": "minutes",
     "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
     "note": "Frontier 50% time horizon: length of task (in human expert time) the best model completes with 50% success. Points dated by model release date; values through April 2026 from METR via Epoch AI's benchmark data. The Nov 2026 point uses METR's newer task suite (Time Horizon 1.1 + TH2), so it is not strictly comparable.",
@@ -30,7 +32,7 @@
       { "date": "2024-05-13", "value": 9.2, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "GPT-4o." },
       { "date": "2024-06-20", "value": 11.4, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "Claude 3.5 Sonnet." },
       { "date": "2024-09-12", "value": 20.3, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "o1-preview." },
-      { "date": "2024-10-22", "value": 20.5, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "Claude 3.5 Sonnet (new)." },
+      { "date": "2024-10-22", "value": 20.5, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "Claude 3.5 Sonnet (new).", "note_es": "Claude 3.5 Sonnet (nuevo)." },
       { "date": "2024-12-17", "value": 38.8, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "o1." },
       { "date": "2025-02-24", "value": 60.4, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude 3.7 Sonnet." },
       { "date": "2025-04-16", "value": 119.7, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "o3." },
@@ -38,14 +40,15 @@
       { "date": "2025-11-18", "value": 224.3, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Gemini 3 Pro." },
       { "date": "2025-11-24", "value": 293.0, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.5." },
       { "date": "2025-12-11", "value": 352.2, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "GPT-5.2." },
-      { "date": "2026-02-05", "value": 718.8, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.6 (95% CI about 319 to 3,950 minutes)." },
-      { "date": "2026-04-07", "value": 1044.8, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Mythos Preview (early)." },
-      { "date": "2026-11-20", "value": 2400, "source": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/", "note": "GPT-6 Astra, 40 hours (CI 13 to 2,645 hours); METR's newer combined task suite. Doubling time about 3.6 months." }
+      { "date": "2026-02-05", "value": 718.8, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.6 (95% CI about 319 to 3,950 minutes).", "note_es": "Claude Opus 4.6 (IC del 95 %: unos 319 a 3,950 minutos)." },
+      { "date": "2026-04-07", "value": 1044.8, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Mythos Preview (early).", "note_es": "Claude Mythos Preview (versión temprana)." },
+      { "date": "2026-11-20", "value": 2400, "source": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/", "note": "GPT-6 Astra, 40 hours (CI 13 to 2,645 hours); METR's newer combined task suite. Doubling time about 3.6 months.", "note_es": "GPT-6 Astra, 40 horas (IC de 13 a 2,645 horas); el conjunto combinado de tareas más reciente de METR. Se duplica cada 3.6 meses aproximadamente." }
     ]
   },
   {
     "id": "stackoverflow-questions",
     "label": "New Stack Overflow questions per month",
+    "label_es": "Preguntas nuevas en Stack Overflow por mes",
     "format": "count",
     "source": "https://api.stackexchange.com/docs/questions",
     "note": "Questions posted per UTC calendar month, from the Stack Exchange API (retrieved 2026-12-15). Excludes deleted questions, so counts run slightly below figures published at the time.",
@@ -104,6 +107,7 @@
   {
     "id": "gpt4-level-price",
     "label": "Price of GPT-4-level AI (per million tokens)",
+    "label_es": "Precio de una IA nivel GPT-4 (por millón de tokens)",
     "format": "usd",
     "source": "https://epoch.ai/data-insights/llm-inference-price-trends",
     "note": "Cheapest available price in US dollars per million tokens for a model matching GPT-4's MMLU score (86.0), as tabulated by Epoch AI (March 2025). Dated by model release.",
@@ -118,6 +122,7 @@
   {
     "id": "longest-context-window",
     "label": "Longest AI context window (tokens)",
+    "label_es": "Ventana de contexto más larga de una IA (tokens)",
     "format": "tokens",
     "source": "https://epoch.ai/data-insights/context-windows",
     "note": "Running record for the longest context window among models in Epoch AI's dataset, by release date. Epoch estimates growth of about 30x per year since mid-2023; its table ends in June 2025.",
@@ -134,6 +139,7 @@
   {
     "id": "swe-bench-verified",
     "label": "Best SWE-bench Verified score",
+    "label_es": "Mejor puntaje en SWE-bench Verified",
     "format": "percent",
     "source": "https://epoch.ai/benchmarks/swe-bench-verified",
     "note": "Best-so-far score on SWE-bench Verified (real GitHub issues fixed) in Epoch AI's own evaluations, dated by model release. The benchmark itself was released 2024-08-13. Epoch had no runs past April 2026.",
@@ -152,26 +158,28 @@
   {
     "id": "google-ai-code-share",
     "label": "Share of new Google code generated by AI",
+    "label_es": "Parte del código nuevo de Google generado por IA",
     "format": "percent",
     "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated",
     "note": "Statements by Google CEO Sundar Pichai (self-reported); code is reviewed and accepted by engineers.",
     "points": [
-      { "date": "2024-10-01", "value": 25, "source": "https://www.techradar.com/pro/alphabet-ceo-says-more-than-a-quarter-of-new-code-at-google-is-ai-generated", "note": "'More than a quarter', said on Alphabet's Q3 2024 earnings call (reported 2024-10-30). Month only." },
-      { "date": "2025-09-01", "value": 50, "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated", "note": "Source says only 'last fall' (autumn 2025); dated to the first month of that season." },
-      { "date": "2026-04-24", "value": 75, "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated", "note": "Date of the Semafor report." }
+      { "date": "2024-10-01", "value": 25, "source": "https://www.techradar.com/pro/alphabet-ceo-says-more-than-a-quarter-of-new-code-at-google-is-ai-generated", "note": "'More than a quarter', said on Alphabet's Q3 2024 earnings call (reported 2024-10-30). Month only.", "note_es": "«Más de una cuarta parte», según la llamada de resultados del tercer trimestre de 2024 de Alphabet (publicado el 2024-10-30). Solo el mes." },
+      { "date": "2025-09-01", "value": 50, "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated", "note": "Source says only 'last fall' (autumn 2025); dated to the first month of that season.", "note_es": "La fuente solo dice «el otoño pasado» (otoño de 2025); se fechó en el primer mes de esa estación." },
+      { "date": "2026-04-24", "value": 75, "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated", "note": "Date of the Semafor report.", "note_es": "Fecha del informe de Semafor." }
     ]
   },
   {
     "id": "developers-using-ai",
     "label": "Developers using AI tools",
+    "label_es": "Desarrolladores que usan herramientas de IA",
     "format": "percent",
     "source": "https://survey.stackoverflow.co/",
     "note": "Share of Stack Overflow Developer Survey respondents currently using AI tools, dated by results publication. The 2026 question changed to a multi-select 'Do you currently use AI tools or AI agents in your role at work?' (value = 100% minus 'I don't use AI tools'), so 2026 is not strictly comparable.",
     "points": [
-      { "date": "2023-06-13", "value": 44, "source": "https://stackoverflow.blog/2026/09/30/getting-ready-for-2026-results-a-look-back-on-developer-survey-findings/", "note": "2023 survey; 70% were using or planning to use AI tools." },
-      { "date": "2024-07-24", "value": 61.8, "source": "https://survey.stackoverflow.co/2024/ai", "note": "2024 survey, all respondents; 75.6% using or planning to." },
-      { "date": "2025-07-29", "value": 78.5, "source": "https://survey.stackoverflow.co/2025/ai", "note": "2025 survey, all respondents (47.1% daily + 17.7% weekly + 13.7% monthly or less); about 84% using or planning to." },
-      { "date": "2026-10-06", "value": 82.8, "source": "https://survey.stackoverflow.co/2026/ai/data/ai-select", "note": "2026 survey, new question; 17.2% said they use no AI tools (n = 17,464)." }
+      { "date": "2023-06-13", "value": 44, "source": "https://stackoverflow.blog/2026/09/30/getting-ready-for-2026-results-a-look-back-on-developer-survey-findings/", "note": "2023 survey; 70% were using or planning to use AI tools.", "note_es": "Encuesta de 2023; el 70 % usaba o planeaba usar herramientas de IA." },
+      { "date": "2024-07-24", "value": 61.8, "source": "https://survey.stackoverflow.co/2024/ai", "note": "2024 survey, all respondents; 75.6% using or planning to.", "note_es": "Encuesta de 2024, todos los encuestados; el 75.6 % las usaba o planeaba hacerlo." },
+      { "date": "2025-07-29", "value": 78.5, "source": "https://survey.stackoverflow.co/2025/ai", "note": "2025 survey, all respondents (47.1% daily + 17.7% weekly + 13.7% monthly or less); about 84% using or planning to.", "note_es": "Encuesta de 2025, todos los encuestados (47.1 % a diario + 17.7 % semanal + 13.7 % mensual o menos); cerca del 84 % las usaba o planeaba hacerlo." },
+      { "date": "2026-10-06", "value": 82.8, "source": "https://survey.stackoverflow.co/2026/ai/data/ai-select", "note": "2026 survey, new question; 17.2% said they use no AI tools (n = 17,464).", "note_es": "Encuesta de 2026, pregunta nueva; el 17.2 % dijo que no usa herramientas de IA (n = 17,464)." }
     ]
   }
 ]

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import { getMilestones } from '../../lib/content';
+import { LANG_PARAMS, langOf, ui, url } from '../../lib/i18n';
+import { MOODS, PROPS, SCREENS } from '../../lib/vocab';
+
+export const getStaticPaths = () => LANG_PARAMS.map((params) => ({ params }));
+
+const lang = langOf(Astro.params.lang);
+const t = ui[lang];
+const g = t.scenesGroups;
+const drawn = (await getMilestones(lang)).filter((m) => m.data.before.scene || m.data.after.scene);
+const demo = (name: string, caption: string) => ({ src: `/art/demo-${name}.svg`, caption });
+const groups = [
+  { ...g.screens, items: SCREENS.map((s) => demo(`screen-${s}`, s)) },
+  { ...g.props, items: PROPS.map((p) => demo(`prop-${p}`, p)) },
+  { ...g.moods, items: MOODS.map((m) => demo(`mood-${m}`, m)) },
+  { ...g.extras, items: [demo('device-phone', 'device: phone'), demo('robots', 'robots: 6')] },
+];
+---
+
+<Base lang={lang} title={t.scenesTitle} description={t.scenesDescription}>
+  <p class="eyebrow">{t.scenesEyebrow}</p>
+  <h1>{t.scenesTitle}</h1>
+  <p class="lead">{t.scenesLead}</p>
+  <pre><code>{`scene:
+  screen: chat            # one of the screens below
+  lines: ["fix my bug", "Here's why..."]   # up to 3, 28 characters each
+  clock: "21:05"          # 24h; night, dusk or day sky follows
+  mood: relaxed
+  props: [coffee, plant]
+  robots: 2
+  device: monitor         # or phone`}</code></pre>
+
+  {
+    groups.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        <p class="muted small"><code>{g.note}</code></p>
+        <ul class="grid">
+          {g.items.map((it) => (
+            <li>
+              <img src={it.src} alt="" width="800" height="500" loading="lazy" />
+              <code>{it.caption}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <h2>{t.recipesInUse(drawn.length)}</h2>
+  <ul class="grid">
+    {
+      drawn.map((m) => (
+        <li>
+          <div class="pair">
+            <Art m={m} side="before" />
+            <Art m={m} side="after" />
+          </div>
+          <a href={url(lang, `/milestones/${m.id}/`)}>{m.data.title}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  pre { background: var(--card); padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: .85rem; box-shadow: var(--shadow); }
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .grid li { display: grid; gap: .3rem; font-size: .85rem; }
+  .grid img, .pair :global(img) { width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); display: block; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+</style>

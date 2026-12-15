@@ -26,11 +26,14 @@ npm run build    # validates every milestone file, then builds the static site i
 | Path | What it holds |
 |---|---|
 | `src/content/milestones/<date>-<slug>/index.md` | One milestone per folder: dates, before/after text, the scene recipe for each drawing, sources |
+| `src/content/milestones/<date>-<slug>/index.es.md` | The same milestone's text in Spanish, shown under `/es/` |
 | `src/content.config.ts` | The schema. A milestone with a typo, a missing source or an unknown prop fails the build |
 | `src/data/metrics.json` | The data series behind "How fast, in numbers" and each month's numbers |
 | `src/lib/scene/` | The drawing code: the room, the person, 22 screens and 11 props, written as SVG |
 | `src/lib/timeline.ts` | Date logic: what existed in a given month, gaps between milestones, quarterly counts. All in UTC |
-| `src/pages/` | Home timeline, `/milestones/<id>`, `/world/<yyyy-mm>`, `/scenes` (the drawing gallery), `/art/<name>.svg` |
+| `src/pages/[...lang]/` | Home timeline, `/milestones/<id>`, `/world/<yyyy-mm>`, `/scenes` (the drawing gallery), each in English at `/` and Spanish at `/es/` |
+| `src/pages/art/` | `/art/<name>.svg`, the drawings (one set, shared by both languages) |
+| `src/lib/i18n.ts` | Interface text in English and Spanish, and the language links |
 | `docs/research.md` | The research behind the content: method, a summary of each period, the numbers, known gaps |
 
 ## Contributing

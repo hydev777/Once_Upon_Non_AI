@@ -51,11 +51,11 @@ export function perQuarter(items: Dated[]): { key: string; year: number; count: 
   return out;
 }
 
-export const monthLabel = (key: string) =>
-  monthStart(key).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const monthLabel = (key: string, locale = 'en-US') =>
+  monthStart(key).toLocaleString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const dateLabel = (d: Date) =>
-  d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+export const dateLabel = (d: Date, locale = 'en-US') =>
+  d.toLocaleString(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 export type MetricFormat = 'count' | 'percent' | 'usd' | 'minutes' | 'tokens';
 
