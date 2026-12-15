@@ -21,12 +21,6 @@ npm test         # unit tests for the date logic and the drawings
 npm run build    # validates every milestone file, then builds the static site into dist/
 ```
 
-## Deploy
-
-It is a static Astro site with no server, database or environment variables. On [Vercel](https://vercel.com/new), import the GitHub repository and accept the defaults: Vercel detects Astro, runs `npm run build` and serves `dist/`.
-
-"The world now" is the build month, so the site needs a rebuild at least once a month to roll over. Any merged pull request does that. You can also add a [Vercel deploy hook](https://vercel.com/docs/deploy-hooks) called from a scheduled job.
-
 ## How it is built
 
 | Path | What it holds |
