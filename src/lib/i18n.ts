@@ -22,7 +22,6 @@ const en = {
   navLabel: 'Main',
   navTimeline: 'Timeline',
   navNow: 'The world now',
-  navScenes: 'Scenes',
   switchTo: { lang: 'es' as Lang, name: 'Español', label: 'Leer en español' },
   footer:
     'An open-source timeline of how fast AI is moving. Every milestone links to its sources; benchmark numbers are as reported by the companies. Spotted a mistake or a missing milestone? Add it with a pull request (see CONTRIBUTING.md in the repository).',
@@ -112,7 +111,6 @@ const es: typeof en = {
   navLabel: 'Principal',
   navTimeline: 'Línea de tiempo',
   navNow: 'El mundo hoy',
-  navScenes: 'Escenas',
   switchTo: { lang: 'en', name: 'English', label: 'Read in English' },
   footer:
     'Una línea de tiempo de código abierto sobre lo rápido que avanza la IA. Cada hito enlaza a sus fuentes; las cifras de benchmarks son las que reportan las empresas. ¿Encontraste un error o falta un hito? Agrégalo con un pull request (consulta CONTRIBUTING.md en el repositorio).',
