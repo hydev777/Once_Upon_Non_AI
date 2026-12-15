@@ -29,6 +29,39 @@ const span = all.length ? months.length : 0;
     {all.length} AI milestones in {span} months. Each one shows the same desk the day before and the day after, so you can see how fast the world changed.
   </p>
 
+  <h2 id="months">Visit the world in any month</h2>
+  <div class="months">
+    {
+      monthYears.map((y) => (
+        <div class="mrow">
+          <span class="myear">
+            {y}
+            {(() => {
+              const n = drawn.filter((m) => String(m.data.date.getUTCFullYear()) === y).length;
+              return <span class="mcount">{n} breaking {n === 1 ? 'change' : 'changes'}</span>;
+            })()}
+          </span>
+          <ul>
+            {months
+              .filter((k) => k.startsWith(y))
+              .map((k) => {
+                const n = inMonth(all.map((m) => m.data), k).length;
+                const name = monthStart(k).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+                return (
+                  <li>
+                    <a href={`/world/${k}/`} style={`--heat: ${n / maxInMonth}`} aria-label={`${name} ${y}: ${n} milestones`}>
+                      {name}
+                    </a>
+                  </li>
+                );
+              })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="muted small">Darker months had more milestones. Breaking changes are the featured milestones that most people or developers felt. Last updated {dateLabel(NOW)} ({monthKey(NOW)}).</p>
+
   {
     first && latest && (
       <BeforeAfter
@@ -77,40 +110,15 @@ const span = all.length ? months.length : 0;
     })
   }
 
-  <h2 id="months">Visit the world in any month</h2>
-  <div class="months">
-    {
-      monthYears.map((y) => (
-        <div class="mrow">
-          <span class="myear">{y}</span>
-          <ul>
-            {months
-              .filter((k) => k.startsWith(y))
-              .map((k) => {
-                const n = inMonth(all.map((m) => m.data), k).length;
-                const name = monthStart(k).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
-                return (
-                  <li>
-                    <a href={`/world/${k}/`} style={`--heat: ${n / maxInMonth}`} aria-label={`${name} ${y}: ${n} milestones`}>
-                      {name}
-                    </a>
-                  </li>
-                );
-              })}
-          </ul>
-        </div>
-      ))
-    }
-  </div>
-  <p class="muted small">Darker months had more milestones. Last updated {dateLabel(NOW)} ({monthKey(NOW)}).</p>
 </Base>
 
 <style>
   .year { font-size: 2.4rem; margin: 2.5rem 0 .5rem; color: var(--accent); }
   .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
   .months { display: grid; gap: .5rem; }
-  .mrow { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; }
+  .mrow { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; }
   .myear { font-weight: 800; }
+  .mcount { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); }
   .mrow ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
   .mrow a { display: block; text-align: center; padding: .45rem 0; border-radius: 6px; font-size: .8rem; font-weight: 600; text-decoration: none; color: var(--text); background: color-mix(in srgb, var(--accent) calc(var(--heat) * 70%), var(--card)); border: 1px solid var(--line); }
   .mrow a:hover { outline: 2px solid var(--accent); }
