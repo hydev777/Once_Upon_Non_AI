@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { CURRENT_MONTH } from '../lib/content';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
@@ -20,6 +21,7 @@ const fullTitle = title === 'Once Upon a Non-AI World' ? title : `${title} · On
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Analytics />
+    <SpeedInsights />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
