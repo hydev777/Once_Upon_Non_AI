@@ -1,0 +1,177 @@
+[
+  {
+    "id": "chatgpt-weekly-users",
+    "label": "ChatGPT weekly users",
+    "format": "count",
+    "source": "https://en.wikipedia.org/wiki/ChatGPT",
+    "note": "OpenAI-reported weekly active users (self-reported), except the first two points.",
+    "points": [
+      { "date": "2022-12-05", "value": 1000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "Sign-ups in the first five days after launch, not weekly users." },
+      { "date": "2023-01-01", "value": 100000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "Monthly users, analyst estimate (UBS/Similarweb), not weekly users. Month only." },
+      { "date": "2023-11-06", "value": 100000000, "source": "https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/", "note": "Sam Altman at OpenAI's first DevDay." },
+      { "date": "2024-12-01", "value": 300000000, "source": "https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html", "note": "Given as the December 2024 figure. Month only." },
+      { "date": "2025-02-20", "value": 400000000, "source": "https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html", "note": "COO Brad Lightcap to CNBC." },
+      { "date": "2025-09-15", "value": 700000000, "source": "https://openai.com/index/how-people-are-using-chatgpt/", "note": "Figure current at publication." },
+      { "date": "2025-10-06", "value": 800000000, "source": "https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/", "note": "More than 800 million; Sam Altman at DevDay 2025." },
+      { "date": "2025-11-05", "value": 800000000, "source": "https://openai.com/index/1-million-businesses-putting-ai-to-work/", "note": "More than 800 million." },
+      { "date": "2026-02-28", "value": 900000000, "source": "https://en.wikipedia.org/wiki/ChatGPT", "note": "About 900 million; Newsweek report cited by Wikipedia." },
+      { "date": "2026-09-29", "value": 1200000000, "source": "https://www.engadget.com/2271985/openai-dev-day-live-blog-chatgpt-news/", "note": "Shown and repeated by Sam Altman at DevDay 2026." }
+    ]
+  },
+  {
+    "id": "metr-time-horizon",
+    "label": "Length of task AI can do alone (METR)",
+    "format": "minutes",
+    "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+    "note": "Frontier 50% time horizon: length of task (in human expert time) the best model completes with 50% success. Points dated by model release date; values through April 2026 from METR via Epoch AI's benchmark data. The Nov 2026 point uses METR's newer task suite (Time Horizon 1.1 + TH2), so it is not strictly comparable.",
+    "points": [
+      { "date": "2023-03-14", "value": 5.4, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "GPT-4." },
+      { "date": "2024-04-09", "value": 6.6, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "GPT-4 Turbo." },
+      { "date": "2024-05-13", "value": 9.2, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "GPT-4o." },
+      { "date": "2024-06-20", "value": 11.4, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "Claude 3.5 Sonnet." },
+      { "date": "2024-09-12", "value": 20.3, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "o1-preview." },
+      { "date": "2024-10-22", "value": 20.5, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "Claude 3.5 Sonnet (new)." },
+      { "date": "2024-12-17", "value": 38.8, "source": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/", "note": "o1." },
+      { "date": "2025-02-24", "value": 60.4, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude 3.7 Sonnet." },
+      { "date": "2025-04-16", "value": 119.7, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "o3." },
+      { "date": "2025-08-07", "value": 203.0, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "GPT-5." },
+      { "date": "2025-11-18", "value": 224.3, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Gemini 3 Pro." },
+      { "date": "2025-11-24", "value": 293.0, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.5." },
+      { "date": "2025-12-11", "value": 352.2, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "GPT-5.2." },
+      { "date": "2026-02-05", "value": 718.8, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.6 (95% CI about 319 to 3,950 minutes)." },
+      { "date": "2026-04-07", "value": 1044.8, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Mythos Preview (early)." },
+      { "date": "2026-11-20", "value": 2400, "source": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/", "note": "GPT-6 Astra, 40 hours (CI 13 to 2,645 hours); METR's newer combined task suite. Doubling time about 3.6 months." }
+    ]
+  },
+  {
+    "id": "stackoverflow-questions",
+    "label": "New Stack Overflow questions per month",
+    "format": "count",
+    "source": "https://api.stackexchange.com/docs/questions",
+    "note": "Questions posted per UTC calendar month, from the Stack Exchange API (retrieved 2026-12-15). Excludes deleted questions, so counts run slightly below figures published at the time.",
+    "points": [
+      { "date": "2022-11-01", "value": 109113, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1667260800&todate=1669852800&site=stackoverflow&filter=total" },
+      { "date": "2022-12-01", "value": 96160, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1669852800&todate=1672531200&site=stackoverflow&filter=total" },
+      { "date": "2023-01-01", "value": 96620, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1672531200&todate=1675209600&site=stackoverflow&filter=total" },
+      { "date": "2023-02-01", "value": 85568, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1675209600&todate=1677628800&site=stackoverflow&filter=total" },
+      { "date": "2023-03-01", "value": 87123, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1677628800&todate=1680307200&site=stackoverflow&filter=total" },
+      { "date": "2023-04-01", "value": 68349, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1680307200&todate=1682899200&site=stackoverflow&filter=total" },
+      { "date": "2023-05-01", "value": 66340, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1682899200&todate=1685577600&site=stackoverflow&filter=total" },
+      { "date": "2023-06-01", "value": 63488, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1685577600&todate=1688169600&site=stackoverflow&filter=total" },
+      { "date": "2023-07-01", "value": 62554, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1688169600&todate=1690848000&site=stackoverflow&filter=total" },
+      { "date": "2023-08-01", "value": 59937, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1690848000&todate=1693526400&site=stackoverflow&filter=total" },
+      { "date": "2023-09-01", "value": 52684, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1693526400&todate=1696118400&site=stackoverflow&filter=total" },
+      { "date": "2023-10-01", "value": 52330, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1696118400&todate=1698796800&site=stackoverflow&filter=total" },
+      { "date": "2023-11-01", "value": 50270, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1698796800&todate=1701388800&site=stackoverflow&filter=total" },
+      { "date": "2023-12-01", "value": 42278, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1701388800&todate=1704067200&site=stackoverflow&filter=total" },
+      { "date": "2024-01-01", "value": 47569, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1704067200&todate=1706745600&site=stackoverflow&filter=total" },
+      { "date": "2024-02-01", "value": 45919, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1706745600&todate=1709251200&site=stackoverflow&filter=total" },
+      { "date": "2024-03-01", "value": 44701, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1709251200&todate=1711929600&site=stackoverflow&filter=total" },
+      { "date": "2024-04-01", "value": 42357, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1711929600&todate=1714521600&site=stackoverflow&filter=total" },
+      { "date": "2024-05-01", "value": 40018, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1714521600&todate=1717200000&site=stackoverflow&filter=total" },
+      { "date": "2024-06-01", "value": 31926, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1717200000&todate=1719792000&site=stackoverflow&filter=total" },
+      { "date": "2024-07-01", "value": 31431, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1719792000&todate=1722470400&site=stackoverflow&filter=total" },
+      { "date": "2024-08-01", "value": 27773, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1722470400&todate=1725148800&site=stackoverflow&filter=total" },
+      { "date": "2024-09-01", "value": 24725, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1725148800&todate=1727740800&site=stackoverflow&filter=total" },
+      { "date": "2024-10-01", "value": 23160, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1727740800&todate=1730419200&site=stackoverflow&filter=total" },
+      { "date": "2024-11-01", "value": 20805, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1730419200&todate=1733011200&site=stackoverflow&filter=total" },
+      { "date": "2024-12-01", "value": 17912, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1733011200&todate=1735689600&site=stackoverflow&filter=total" },
+      { "date": "2025-01-01", "value": 18180, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1735689600&todate=1738368000&site=stackoverflow&filter=total" },
+      { "date": "2025-02-01", "value": 15493, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1738368000&todate=1740787200&site=stackoverflow&filter=total" },
+      { "date": "2025-03-01", "value": 15073, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1740787200&todate=1743465600&site=stackoverflow&filter=total" },
+      { "date": "2025-04-01", "value": 11382, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1743465600&todate=1746057600&site=stackoverflow&filter=total" },
+      { "date": "2025-05-01", "value": 9643, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1746057600&todate=1748736000&site=stackoverflow&filter=total" },
+      { "date": "2025-06-01", "value": 7748, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1748736000&todate=1751328000&site=stackoverflow&filter=total" },
+      { "date": "2025-07-01", "value": 6621, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1751328000&todate=1754006400&site=stackoverflow&filter=total" },
+      { "date": "2025-08-01", "value": 5020, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1754006400&todate=1756684800&site=stackoverflow&filter=total" },
+      { "date": "2025-09-01", "value": 5069, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1756684800&todate=1759276800&site=stackoverflow&filter=total" },
+      { "date": "2025-10-01", "value": 5259, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1759276800&todate=1761955200&site=stackoverflow&filter=total" },
+      { "date": "2025-11-01", "value": 5268, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1761955200&todate=1764547200&site=stackoverflow&filter=total" },
+      { "date": "2025-12-01", "value": 4102, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1764547200&todate=1767225600&site=stackoverflow&filter=total" },
+      { "date": "2026-01-01", "value": 3576, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1767225600&todate=1769904000&site=stackoverflow&filter=total" },
+      { "date": "2026-02-01", "value": 3021, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1769904000&todate=1772323200&site=stackoverflow&filter=total" },
+      { "date": "2026-03-01", "value": 2953, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1772323200&todate=1775001600&site=stackoverflow&filter=total" },
+      { "date": "2026-04-01", "value": 2308, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1775001600&todate=1777593600&site=stackoverflow&filter=total" },
+      { "date": "2026-05-01", "value": 1974, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1777593600&todate=1780272000&site=stackoverflow&filter=total" },
+      { "date": "2026-06-01", "value": 1684, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1780272000&todate=1782864000&site=stackoverflow&filter=total" },
+      { "date": "2026-07-01", "value": 1170, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1782864000&todate=1785542400&site=stackoverflow&filter=total" },
+      { "date": "2026-08-01", "value": 1006, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1785542400&todate=1788220800&site=stackoverflow&filter=total" },
+      { "date": "2026-09-01", "value": 935, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1788220800&todate=1790812800&site=stackoverflow&filter=total" },
+      { "date": "2026-10-01", "value": 828, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1790812800&todate=1793491200&site=stackoverflow&filter=total" },
+      { "date": "2026-11-01", "value": 733, "source": "https://api.stackexchange.com/2.3/questions?fromdate=1793491200&todate=1796083200&site=stackoverflow&filter=total" }
+    ]
+  },
+  {
+    "id": "gpt4-level-price",
+    "label": "Price of GPT-4-level AI (per million tokens)",
+    "format": "usd",
+    "source": "https://epoch.ai/data-insights/llm-inference-price-trends",
+    "note": "Cheapest available price in US dollars per million tokens for a model matching GPT-4's MMLU score (86.0), as tabulated by Epoch AI (March 2025). Dated by model release.",
+    "points": [
+      { "date": "2023-03-14", "value": 37.5, "source": "https://epoch.ai/data-insights/llm-inference-price-trends", "note": "GPT-4 (0314)." },
+      { "date": "2023-11-06", "value": 15, "source": "https://epoch.ai/data-insights/llm-inference-price-trends", "note": "GPT-4 Turbo." },
+      { "date": "2024-05-13", "value": 7.5, "source": "https://epoch.ai/data-insights/llm-inference-price-trends", "note": "GPT-4o." },
+      { "date": "2024-05-23", "value": 2.19, "source": "https://epoch.ai/data-insights/llm-inference-price-trends", "note": "Gemini 1.5 Pro." },
+      { "date": "2025-02-05", "value": 0.18, "source": "https://epoch.ai/data-insights/llm-inference-price-trends", "note": "Gemini 2.0 Flash." }
+    ]
+  },
+  {
+    "id": "longest-context-window",
+    "label": "Longest AI context window (tokens)",
+    "format": "tokens",
+    "source": "https://epoch.ai/data-insights/context-windows",
+    "note": "Running record for the longest context window among models in Epoch AI's dataset, by release date. Epoch estimates growth of about 30x per year since mid-2023; its table ends in June 2025.",
+    "points": [
+      { "date": "2023-05-17", "value": 8000, "source": "https://epoch.ai/data-insights/context-windows", "note": "PaLM 2-M." },
+      { "date": "2023-06-13", "value": 32000, "source": "https://epoch.ai/data-insights/context-windows", "note": "GPT-4 (32k-0613)." },
+      { "date": "2023-07-11", "value": 100000, "source": "https://epoch.ai/data-insights/context-windows", "note": "Claude 2.0." },
+      { "date": "2023-11-21", "value": 200000, "source": "https://epoch.ai/data-insights/context-windows", "note": "Claude 2.1." },
+      { "date": "2024-05-23", "value": 1000000, "source": "https://epoch.ai/data-insights/context-windows", "note": "Gemini 1.5 Flash." },
+      { "date": "2024-05-24", "value": 2000000, "source": "https://epoch.ai/data-insights/context-windows", "note": "Gemini 1.5 Pro." },
+      { "date": "2025-04-05", "value": 10000000, "source": "https://epoch.ai/data-insights/context-windows", "note": "Llama 4 Scout." }
+    ]
+  },
+  {
+    "id": "swe-bench-verified",
+    "label": "Best SWE-bench Verified score",
+    "format": "percent",
+    "source": "https://epoch.ai/benchmarks/swe-bench-verified",
+    "note": "Best-so-far score on SWE-bench Verified (real GitHub issues fixed) in Epoch AI's own evaluations, dated by model release. The benchmark itself was released 2024-08-13. Epoch had no runs past April 2026.",
+    "points": [
+      { "date": "2024-11-20", "value": 31.0, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "GPT-4o (2024-11-20)." },
+      { "date": "2025-02-24", "value": 61.0, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude 3.7 Sonnet." },
+      { "date": "2025-04-16", "value": 62.3, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "o3 (medium)." },
+      { "date": "2025-05-22", "value": 70.7, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4." },
+      { "date": "2025-08-05", "value": 73.3, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.1." },
+      { "date": "2025-08-07", "value": 73.6, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "GPT-5 (high)." },
+      { "date": "2025-11-24", "value": 76.7, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.5." },
+      { "date": "2026-02-05", "value": 78.7, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.6." },
+      { "date": "2026-04-16", "value": 83.5, "source": "https://epoch.ai/data/benchmark_data.zip", "note": "Claude Opus 4.7 (max)." }
+    ]
+  },
+  {
+    "id": "google-ai-code-share",
+    "label": "Share of new Google code generated by AI",
+    "format": "percent",
+    "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated",
+    "note": "Statements by Google CEO Sundar Pichai (self-reported); code is reviewed and accepted by engineers.",
+    "points": [
+      { "date": "2024-10-01", "value": 25, "source": "https://www.techradar.com/pro/alphabet-ceo-says-more-than-a-quarter-of-new-code-at-google-is-ai-generated", "note": "'More than a quarter', said on Alphabet's Q3 2024 earnings call (reported 2024-10-30). Month only." },
+      { "date": "2025-09-01", "value": 50, "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated", "note": "Source says only 'last fall' (autumn 2025); dated to the first month of that season." },
+      { "date": "2026-04-24", "value": 75, "source": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated", "note": "Date of the Semafor report." }
+    ]
+  },
+  {
+    "id": "developers-using-ai",
+    "label": "Developers using AI tools",
+    "format": "percent",
+    "source": "https://survey.stackoverflow.co/",
+    "note": "Share of Stack Overflow Developer Survey respondents currently using AI tools, dated by results publication. The 2026 question changed to a multi-select 'Do you currently use AI tools or AI agents in your role at work?' (value = 100% minus 'I don't use AI tools'), so 2026 is not strictly comparable.",
+    "points": [
+      { "date": "2023-06-13", "value": 44, "source": "https://stackoverflow.blog/2026/09/30/getting-ready-for-2026-results-a-look-back-on-developer-survey-findings/", "note": "2023 survey; 70% were using or planning to use AI tools." },
+      { "date": "2024-07-24", "value": 61.8, "source": "https://survey.stackoverflow.co/2024/ai", "note": "2024 survey, all respondents; 75.6% using or planning to." },
+      { "date": "2025-07-29", "value": 78.5, "source": "https://survey.stackoverflow.co/2025/ai", "note": "2025 survey, all respondents (47.1% daily + 17.7% weekly + 13.7% monthly or less); about 84% using or planning to." },
+      { "date": "2026-10-06", "value": 82.8, "source": "https://survey.stackoverflow.co/2026/ai/data/ai-select", "note": "2026 survey, new question; 17.2% said they use no AI tools (n = 17,464)." }
+    ]
+  }
+]

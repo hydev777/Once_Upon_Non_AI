@@ -1,0 +1,19 @@
+# Every pull request must pass the unit tests and a full build. The build validates every
+# milestone file against the schema in src/content.config.ts, so a typo fails here, not in production.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

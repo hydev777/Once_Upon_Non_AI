@@ -1,0 +1,24 @@
+---
+// One side of a milestone: the contributor's image if there is one, otherwise the drawn scene.
+import { Image } from 'astro:assets';
+import type { Milestone, Side } from '../lib/content';
+
+interface Props {
+  m: Milestone;
+  side: Side;
+  class?: string;
+  eager?: boolean;
+}
+const { m, side, class: cls, eager = false } = Astro.props;
+const s = m.data[side];
+const alt = s.alt ?? `${m.data.title} (${side})`;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+{
+  s.image ? (
+    <Image src={s.image} alt={alt} class={cls} widths={[400, 800, 1600]} sizes="(max-width: 960px) 100vw, 960px" loading={loading} />
+  ) : s.scene ? (
+    <img src={`/art/${m.id}-${side}.svg`} alt={alt} class={cls} width="800" height="500" loading={loading} decoding="async" />
+  ) : null
+}

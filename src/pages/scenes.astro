@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import { getMilestones } from '../lib/content';
+import { MOODS, PROPS, SCREENS } from '../lib/vocab';
+
+const drawn = (await getMilestones()).filter((m) => m.data.before.scene || m.data.after.scene);
+const demo = (name: string, caption: string) => ({ src: `/art/demo-${name}.svg`, caption });
+const groups = [
+  { title: 'Screens', note: 'scene.screen', items: SCREENS.map((s) => demo(`screen-${s}`, s)) },
+  { title: 'Props', note: 'scene.props (up to 4). newspaper shows scene.headline.', items: PROPS.map((p) => demo(`prop-${p}`, p)) },
+  { title: 'Moods', note: 'scene.mood', items: MOODS.map((m) => demo(`mood-${m}`, m)) },
+  { title: 'Extras', note: 'scene.device and scene.robots (0–6). scene.clock sets the clock and the sky.', items: [demo('device-phone', 'device: phone'), demo('robots', 'robots: 6')] },
+];
+---
+
+<Base title="Scenes" description="The drawing vocabulary for milestone illustrations.">
+  <p class="eyebrow">For contributors</p>
+  <h1>Scenes</h1>
+  <p class="lead">
+    Every picture on this site is drawn from a short recipe in the milestone's file. Here is everything a recipe can use, then every recipe in use.
+  </p>
+  <pre><code>{`scene:
+  screen: chat            # one of the screens below
+  lines: ["fix my bug", "Here's why..."]   # up to 3, 28 characters each
+  clock: "21:05"          # 24h; night, dusk or day sky follows
+  mood: relaxed
+  props: [coffee, plant]
+  robots: 2
+  device: monitor         # or phone`}</code></pre>
+
+  {
+    groups.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        <p class="muted small"><code>{g.note}</code></p>
+        <ul class="grid">
+          {g.items.map((it) => (
+            <li>
+              <img src={it.src} alt="" width="800" height="500" loading="lazy" />
+              <code>{it.caption}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <h2>Every recipe in use ({drawn.length} milestones)</h2>
+  <ul class="grid">
+    {
+      drawn.map((m) => (
+        <li>
+          <div class="pair">
+            <Art m={m} side="before" />
+            <Art m={m} side="after" />
+          </div>
+          <a href={`/milestones/${m.id}/`}>{m.data.title}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  pre { background: var(--card); padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: .85rem; box-shadow: var(--shadow); }
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .grid li { display: grid; gap: .3rem; font-size: .85rem; }
+  .grid img, .pair :global(img) { width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); display: block; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+</style>

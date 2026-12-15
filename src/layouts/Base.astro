@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import { CURRENT_MONTH } from '../lib/content';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'How the world looked before and after each big AI change, from ChatGPT in 2022 to today.' } = Astro.props;
+const fullTitle = title === 'Once Upon a Non-AI World' ? title : `${title} · Once Upon a Non-AI World`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <div class="wrap bar">
+        <a class="brand" href="/">Once Upon a Non‑AI World</a>
+        <nav aria-label="Main">
+          <a href="/">Timeline</a>
+          <a href={`/world/${CURRENT_MONTH}/`}>The world now</a>
+          <a href="/scenes/">Scenes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-foot">
+      <p>
+        An open-source timeline of how fast AI is moving. Every milestone links to its sources; benchmark numbers are as reported by the companies.
+        Spotted a mistake or a missing milestone? Add it with a pull request (see CONTRIBUTING.md in the repository).
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .7rem; padding-bottom: .7rem; flex-wrap: wrap; }
+  .brand { font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
+  nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+  @media (max-width: 700px) { .site { position: static; } }
+  .site-foot { margin-top: 4rem; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+</style>

@@ -1,0 +1,49 @@
+:root {
+  --bg: #faf6ef;
+  --card: #ffffff;
+  --text: #2b2d42;
+  --muted: #6b6f80;
+  --line: #e4dccd;
+  --accent: #d2553a;
+  --link: #2f5fb0;
+  --shadow: 0 1px 2px rgb(43 45 66 / .06), 0 8px 24px rgb(43 45 66 / .08);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15161d;
+    --card: #1f212b;
+    --text: #ebe8e2;
+    --muted: #a4a7b5;
+    --line: #333646;
+    --accent: #f08a6c;
+    --link: #8ab4f8;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+a { color: var(--link); }
+img { max-width: 100%; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: .2em 0 .3em; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 2.2rem 0 .8rem; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 46rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--card); padding: .5rem 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.stat { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+.stat .label { font-size: .85rem; color: var(--muted); margin: 0; }
+.stat .value { font-size: 1.6rem; font-weight: 800; margin: .15rem 0; font-variant-numeric: tabular-nums; }
+.stat .from { font-size: .85rem; color: var(--muted); margin: 0; }
+.stat a { font-size: .75rem; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin: 2.5rem 0; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .5rem 0; list-style: none; }
+.chip { display: inline-block; padding: .15rem .65rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .8rem; }
