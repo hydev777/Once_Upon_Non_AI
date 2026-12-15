@@ -20,6 +20,8 @@ const months = all.length ? monthsBetween(all[0].data.date, NOW) : [];
 const monthYears = [...new Set(months.map((k) => k.slice(0, 4)))];
 const maxInMonth = Math.max(1, ...months.map((k) => inMonth(all.map((m) => m.data), k).length));
 const span = all.length ? months.length : 0;
+const breaking = (y: number | string) => drawn.filter((m) => String(m.data.date.getUTCFullYear()) === String(y)).length;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 ---
 
 <Base title="Once Upon a Non-AI World">
@@ -36,10 +38,7 @@ const span = all.length ? months.length : 0;
         <div class="mrow">
           <span class="myear">
             {y}
-            {(() => {
-              const n = drawn.filter((m) => String(m.data.date.getUTCFullYear()) === y).length;
-              return <span class="mcount">{n} breaking {n === 1 ? 'change' : 'changes'}</span>;
-            })()}
+            <span class="mcount">{plural(breaking(y), 'breaking change')}</span>
           </span>
           <ul>
             {months
@@ -88,13 +87,19 @@ const span = all.length ? months.length : 0;
   <SpeedStrip items={all} />
 
   <h2 id="timeline">The timeline</h2>
-  <p class="muted">Big cards have before and after pictures. Smaller rows are notable releases in between.</p>
+  <p class="muted">Open a year to see its milestones. Big cards have before and after pictures. Smaller rows are notable releases in between.</p>
   {
     years.map((y) => {
       const list = all.filter((m) => m.data.date.getUTCFullYear() === y);
       return (
-        <section aria-labelledby={`y${y}`}>
-          <h3 id={`y${y}`} class="year">{y}</h3>
+        <details class="yr" id={`y${y}`} open={y === years.at(-1)}>
+          <summary>
+            <h3 class="year">{y}</h3>
+            <span class="ycount">
+              {plural(list.length, 'milestone')} · <strong>{plural(breaking(y), 'breaking change')}</strong>
+            </span>
+            <span class="chev" aria-hidden="true" />
+          </summary>
           <ol class="timeline">
             {list.map((m) => {
               const i = all.indexOf(m);
@@ -105,7 +110,7 @@ const span = all.length ? months.length : 0;
               );
             })}
           </ol>
-        </section>
+        </details>
       );
     })
   }
@@ -113,7 +118,26 @@ const span = all.length ? months.length : 0;
 </Base>
 
 <style>
-  .year { font-size: 2.4rem; margin: 2.5rem 0 .5rem; color: var(--accent); }
+  .yr { border-top: 1px solid var(--line); }
+  .yr:last-of-type { border-bottom: 1px solid var(--line); }
+  .yr summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 1rem; padding: 1rem .5rem; cursor: pointer; list-style: none; border-radius: 10px; }
+  .yr summary::-webkit-details-marker { display: none; }
+  .yr summary:hover { background: var(--card); }
+  .year { font-size: 2.4rem; margin: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .ycount { color: var(--muted); font-size: .95rem; }
+  .ycount strong { color: var(--text); }
+  .chev { width: .65rem; height: .65rem; border-right: 3px solid var(--muted); border-bottom: 3px solid var(--muted); transform: translateY(-25%) rotate(45deg); transition: transform .2s ease; }
+  .yr[open] .chev { transform: translateY(25%) rotate(-135deg); }
+  .yr summary:hover .chev { border-color: var(--accent); }
+  .yr[open] > .timeline { padding-bottom: 1.5rem; animation: reveal .25s ease; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 700px) {
+    .yr summary { grid-template-columns: 1fr auto; padding: .75rem .25rem; }
+    .year { font-size: 1.9rem; }
+    .ycount { grid-row: 2; }
+    .chev { grid-column: 2; grid-row: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } .yr[open] > .timeline { animation: none; } }
   .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
   .months { display: grid; gap: .5rem; }
   .mrow { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; }
