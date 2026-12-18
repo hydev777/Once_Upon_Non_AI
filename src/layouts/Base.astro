@@ -40,6 +40,7 @@ const other = t.switchTo;
         <nav aria-label={t.navLabel}>
           <a href={url(lang, '/')}>{t.navTimeline}</a>
           <a href={url(lang, `/world/${CURRENT_MONTH}/`)}>{t.navNow}</a>
+          <a href="https://github.com/hydev777/Once_Upon_Non_AI" target="_blank" rel="noopener">{t.navContribute}</a>
           <a class="lang" href={switchPath(here, other.lang)} hreflang={other.lang} lang={other.lang} aria-label={other.label}>
             <span aria-hidden="true">{other.lang.toUpperCase()}</span>
             {other.name}
