@@ -5,6 +5,7 @@ import BeforeAfter from '../../../components/BeforeAfter.astro';
 import { getMilestones, sideDay, type Milestone } from '../../../lib/content';
 import { LANG_PARAMS, langOf, ui, url } from '../../../lib/i18n';
 import { dateLabel, daysBetween, monthKey, monthLabel } from '../../../lib/timeline';
+import { postText, shareLinks, shortText } from '../../../lib/share';
 
 export async function getStaticPaths() {
   // The body paragraph comes from index.es.md when there is one.
@@ -35,6 +36,12 @@ const hasPictures = Boolean((d.before.scene || d.before.image) && (d.after.scene
 const month = monthKey(d.date);
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const gap = prev ? daysBetween(prev.data.date, d.date) : 0;
+const pageUrl = new URL(url(lang, `/milestones/${m.id}/`), Astro.site).href;
+const content = { title: d.title, summary: d.summary, before: d.before.text, after: d.after.text };
+const dateStr = date(d.date);
+const post = postText(content, lang, dateStr, pageUrl);
+const links = shareLinks(shortText(content, dateStr), pageUrl);
+const networks = [['X', links.x], ['LinkedIn', links.linkedin], ['WhatsApp', links.whatsapp], ['Telegram', links.telegram]];
 ---
 
 <Base lang={lang} title={d.title} description={d.summary}>
@@ -83,15 +90,49 @@ const gap = prev ? daysBetween(prev.data.date, d.date) : 0;
     {d.sources.map((u) => <li><a href={u} rel="noopener">{host(u)}</a></li>)}
   </ol>
 
+  <section class="share">
+    <h2>{t.shareTitle}</h2>
+    <p class="muted small">{t.shareHint}</p>
+    <pre class="share-post">{post}</pre>
+    <div class="share-actions">
+      <button type="button" data-copy={post} data-copied={t.copied}>{t.copyPost}</button>
+      <button type="button" data-copy={pageUrl} data-copied={t.copied}>{t.copyLink}</button>
+      {networks.map(([name, href]) => <a href={href} target="_blank" rel="noopener" aria-label={t.shareOn(name)}>{name}</a>)}
+    </div>
+  </section>
+
   <nav class="pager" aria-label={t.pagerMilestone}>
     {prev ? <a href={url(lang, `/milestones/${prev.id}/`)}>← {prev.data.title}</a> : <span />}
     {next && <a href={url(lang, `/milestones/${next.id}/`)}>{next.data.title} →</a>}
   </nav>
 </Base>
 
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = b.textContent;
+    let timer: number | undefined;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+      } catch {
+        return;
+      }
+      b.textContent = b.dataset.copied ?? '';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (b.textContent = label), 1500);
+    });
+  }
+</script>
+
 <style>
   .ba-text { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .ba-text h2 { margin-top: 1.5rem; }
   .sources { padding-left: 1.2rem; }
+  .share { margin-top: 2.5rem; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .share h2 { margin-top: 0; font-size: 1.1rem; }
+  .share-post { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 1rem; font: inherit; font-size: .95rem; }
+  .share-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .share-actions button, .share-actions a { font: inherit; font-size: .85rem; font-weight: 600; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; text-decoration: none; }
+  .share-actions button:hover, .share-actions a:hover { border-color: var(--accent); color: var(--accent); }
   @media (max-width: 700px) { .ba-text { grid-template-columns: 1fr; gap: 0; } }
 </style>

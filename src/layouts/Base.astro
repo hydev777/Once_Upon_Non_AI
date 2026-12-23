@@ -16,6 +16,8 @@ const t = ui[lang];
 const fullTitle = title ? `${title} · ${t.site}` : t.site;
 const here = Astro.url.pathname;
 const other = t.switchTo;
+const desc = description ?? t.description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -24,7 +26,12 @@ const other = t.switchTo;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description ?? t.description} />
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
     <link rel="alternate" hreflang="en" href={switchPath(here, 'en')} />
     <link rel="alternate" hreflang="es" href={switchPath(here, 'es')} />
     <link rel="alternate" hreflang="x-default" href={switchPath(here, 'en')} />
