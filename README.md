@@ -6,7 +6,7 @@
 
 An open-source, illustrated timeline of AI from the launch of ChatGPT (30 Nov 2022) to today. Every milestone shows the same person at the same desk, the day before and the day after, so you can drag a slider and *see* how fast things moved. You can also open any month, for example `/world/2026-01`, and see what existed then, what the numbers looked like, and what hadn't been invented yet.
 
-- **222 milestones**: 79 featured with before/after drawings, 143 notable releases in between.
+- **241 milestones**: 81 featured with before/after drawings, 160 notable releases in between.
 - **8 sourced data series**: ChatGPT users, METR task length, Stack Overflow questions, price of GPT‑4‑level AI, and more.
 - **Every milestone links to its sources.** Benchmark numbers are as reported by the companies unless the text says otherwise.
 
